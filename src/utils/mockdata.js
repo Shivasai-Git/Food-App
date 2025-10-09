@@ -1,5 +1,3 @@
-import ReactDOM from 'react-dom/client';
-
 const resList = [
     {
         "type": "restaurant",
@@ -1670,64 +1668,4 @@ const resList = [
     }
 ]
 
-const RestroCard = ({resData}) =>{
-    const image = resData.info.image.url;
-    const name = resData.info.name;  
-    return(
-        <div className='restro-card'>
-            <img className='restrologo' alt='restro-logo' src=
-            {
-              image
-            }/>
-            <h3>{name}</h3>
-            <h4></h4>
-        </div>
-    )
-}
-
-const HeaderComponent = () => {
-    return  (
-        <div className="header">
-            <div className="logo-container">
-                <img className="logo" src="https://i.pinimg.com/736x/82/ba/7d/82ba7db3760b88da021a340ee9eb861e.jpg" />
-            </div>
-            <div className="nav-items">
-                <ul className="nav-list">
-                    <li>Home</li>
-                    <li>About Us</li>
-                    <li>Contact Us</li>
-                    <li>Cart</li>
-                </ul>
-            </div>
-        </div>
-    )
-}
-
-const nubers  = 10;
-
-const Body = () => {
-    return(
-        <div className='body'>
-            <div className='search'>Seacrh</div>
-            <div className='card-container'>
-                {resList.map((restaurant) => (
-                <RestroCard key={restaurant.info.resId} resData={restaurant} />
-                ))}
-            </div>
-        </div>
-    )
-}
-
-
-const AppLayout = () => {
-    return (
-        <div className="app">
-            <HeaderComponent/>
-            <Body/>
-        </div>
-    )
-}
-
-const root = ReactDOM.createRoot(document.getElementById('root'));
-
-root.render(<AppLayout/>);
+export default resList;
