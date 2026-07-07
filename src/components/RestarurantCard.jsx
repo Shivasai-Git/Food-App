@@ -2,11 +2,13 @@ const RestroCard = (props) => {
   const { resData } = props;
 
   const {
-    cloudinaryImageId,
+    image,
     name,
-    cuisines,
-    avgRating,
-  } = resData.info;
+    description,
+    rating,
+    reviewCount,
+    ingredients
+  } = resData;
 
   return (
     <div
@@ -18,14 +20,15 @@ const RestroCard = (props) => {
       <img
         className="restrologo"
         src={
-          'https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/' +
-          cloudinaryImageId
+          image || "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg"
         }
         alt="Biryani"
       />
       <h3>{name}</h3>
-      <h4>{cuisines.join(', ')}</h4>
-      <h4>{avgRating} stars</h4>
+      <p>{description}</p>
+      <p>Rating: {rating}</p>
+      <p>Reviews: {reviewCount}</p>
+      <p>Ingredients: {ingredients.join(", ")}</p>
     </div>
   );
 };

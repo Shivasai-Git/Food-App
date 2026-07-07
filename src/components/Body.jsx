@@ -12,9 +12,14 @@ function Body() {
     },[]);
 
     const fetchData = async () =>{
-        const data = await fetch("https://www.swiggy.com/dapi/restaurants/list/v5?lat=17.9732255&lng=79.6057419&is-seo-homepage-enabled=true&page_type=DESKTOP_WEB_LISTING");
+        const data = await fetch("https://dummyjson.com/recipes");
         const json = await data.json();
-        setList(json.data.cards[4].card.card.gridElements.infoWithStyle.restaurants);
+        setList(json.recipes);
+    }
+
+    const onCLickSearch = () => {
+        const filterdList = Listsofrestaurants.filter((res) => res.info.name.toLowerCase().includes(searchText.toLowerCase()));
+        setList(filterdList);
     }
 
 
@@ -27,11 +32,7 @@ function Body() {
                         setText(event.target.value);
                     }} />
                 </div>
-                <button onClick={ () =>
-                    const filterResturnat = Listsofrestaurants.filter((res) =>
-                        res.info.name.toLowerCase().includes()
-                    )
-                }>Search</button>
+                <button onClick={onCLickSearch}>Search</button>
                 <button className="filter-btn" onClick={() => {
                     const filterdList = Listsofrestaurants.filter((res) => parseFloat(res.info.avgRating) >= 4.3); 
                     setList(filterdList);
@@ -40,7 +41,7 @@ function Body() {
             </div>
             <div className='card-container'>
                 {Listsofrestaurants.map((restaurant) => (
-                    <RestroCard key = {restaurant.info.id} resData={restaurant} />
+                    <RestroCard key = {restaurant.id} resData={restaurant} />
                 ))}
             </div>
         </div>
